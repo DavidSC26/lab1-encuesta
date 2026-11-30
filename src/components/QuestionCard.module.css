@@ -1,0 +1,28 @@
+.card {
+  margin: 0;
+  padding: var(--space-4) var(--space-4) var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.legend {
+  padding: 0 var(--space-2);
+  font-weight: 600;
+}
+
+.required {
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+.progress {
+  margin-bottom: var(--space-3);
+  color: var(--color-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.answers {
+  display: grid;
+  gap: var(--space-2);
+}
