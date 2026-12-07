@@ -1,11 +1,11 @@
 import styles from "./ChoiceOption.module.css";
 
-const ChoiceOption = ({ questionId, option }) => {
+const ChoiceOption = ({ questionId, option, onAnswer }) => {
   const inputId = `question-${questionId}-${option.value}`;
 
-  // 03-08: el manejador se pasa sin paréntesis; React lo llama cuando la persona elige
+  // El evento sube al dueño del state: avisa qué pregunta y qué valor se eligió
   const handleChange = () => {
-    console.log("Respuesta", questionId, option.value);
+    onAnswer(questionId, option.value);
   };
 
   return (
