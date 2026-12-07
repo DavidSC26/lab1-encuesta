@@ -1,8 +1,13 @@
 import styles from "./AdminQuestionForm.module.css";
 
 const AdminQuestionForm = () => {
+  // Evita que el envío recargue la página y borre las respuestas de la encuesta
+  const handleSubmit = (event) => {
+    event.preventDefault();
+  };
+
   return (
-    <form className={styles.form}>
+    <form className={styles.form} onSubmit={handleSubmit}>
       <div className={styles.field}>
         <label htmlFor="admin-text" className={styles.label}>
           Texto de la pregunta

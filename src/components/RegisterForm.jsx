@@ -1,8 +1,13 @@
 import styles from "./RegisterForm.module.css";
 
 const RegisterForm = () => {
+  // Evita que el envío recargue la página y borre las respuestas de la encuesta
+  const handleSubmit = (event) => {
+    event.preventDefault();
+  };
+
   return (
-    <form className={styles.form}>
+    <form className={styles.form} onSubmit={handleSubmit}>
       <div className={styles.field}>
         <label htmlFor="register-name" className={styles.label}>
           Nombre completo

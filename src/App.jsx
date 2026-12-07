@@ -23,6 +23,12 @@ const App = () => {
     setAnswers((prev) => ({ ...prev, [questionId]: value }));
   };
 
+  // Enviar todavía no manda nada a un servidor: solo evita que el navegador recargue
+  // la página (y se pierdan las respuestas) al pulsar «Enviar respuestas» o Enter
+  const handleSubmit = (event) => {
+    event.preventDefault();
+  };
+
   const handleClear = () => {
     setAnswers({});
   };
@@ -39,7 +45,7 @@ const App = () => {
         </Panel>
 
         <Panel title="Preguntas">
-          <form className={styles.survey}>
+          <form className={styles.survey} onSubmit={handleSubmit}>
             {/* 03-10: los datos bajan (checked, value) y los eventos suben (onAnswer) */}
             <QuestionCard question={q1} number={1} total={questions.length}>
               <ChoiceOption
