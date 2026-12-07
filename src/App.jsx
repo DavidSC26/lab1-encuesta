@@ -10,6 +10,11 @@ import TextAnswer from "./components/TextAnswer.jsx";
 import AdminQuestionForm from "./components/AdminQuestionForm.jsx";
 
 const App = () => {
+  // 03-08: el manejador vive en App y se pasa sin paréntesis: onClick={handleClear}
+  const handleClear = () => {
+    console.log("Borrar mis respuestas");
+  };
+
   return (
     <>
       <Header />
@@ -36,9 +41,14 @@ const App = () => {
               <TextAnswer questionId={questions[2].id} />
             </QuestionCard>
 
-            <button type="submit" className={styles.button}>
-              Enviar respuestas
-            </button>
+            <div className={styles.actions}>
+              <button type="submit" className={styles.button}>
+                Enviar respuestas
+              </button>
+              <button type="button" onClick={handleClear} className={styles.secondary}>
+                Borrar mis respuestas
+              </button>
+            </div>
           </form>
         </Panel>
 
