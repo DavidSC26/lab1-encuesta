@@ -34,11 +34,11 @@ const App = () => {
     <>
       <Header answered={answered} total={questions.length} />
       <main className={styles.main}>
-        <Panel id="register" title="Registro">
+        <Panel title="Registro">
           <RegisterForm />
         </Panel>
 
-        <Panel id="survey" title="Preguntas">
+        <Panel title="Preguntas">
           <form className={styles.survey}>
             {/* 03-10: los datos bajan (checked, value) y los eventos suben (onAnswer) */}
             <QuestionCard question={q1} number={1} total={questions.length}>
@@ -98,7 +98,7 @@ const App = () => {
           </form>
         </Panel>
 
-        <Panel id="admin" title="Administración">
+        <Panel title="Administración">
           <AdminQuestionForm />
         </Panel>
       </main>
