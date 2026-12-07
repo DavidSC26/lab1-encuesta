@@ -10,8 +10,12 @@ import ChoiceOption from "./components/ChoiceOption.jsx";
 import TextAnswer from "./components/TextAnswer.jsx";
 import AdminQuestionForm from "./components/AdminQuestionForm.jsx";
 
+// Las opciones siguen escritas a mano (las listas con map llegan en el capítulo 04)
+const [q1, q2, q3] = questions;
+
 const App = () => {
-  // 03-09: las respuestas se guardan en el state como { idDePregunta: valor }
+  // answers vive en App, el padre común de Header y de las preguntas: un solo dueño
+  // Forma: { idDePregunta: valor }, por ejemplo { 1: "lt2", 3: "Una app" }
   const [answers, setAnswers] = useState({});
 
   // Nunca se muta answers: se reemplaza por un objeto nuevo con spread
@@ -36,20 +40,51 @@ const App = () => {
 
         <Panel id="survey" title="Preguntas">
           <form className={styles.survey}>
-            <QuestionCard question={questions[0]} number={1} total={questions.length}>
-              <ChoiceOption questionId={questions[0].id} option={questions[0].options[0]} onAnswer={handleAnswer} />
-              <ChoiceOption questionId={questions[0].id} option={questions[0].options[1]} onAnswer={handleAnswer} />
-              <ChoiceOption questionId={questions[0].id} option={questions[0].options[2]} onAnswer={handleAnswer} />
+            {/* 03-10: los datos bajan (checked, value) y los eventos suben (onAnswer) */}
+            <QuestionCard question={q1} number={1} total={questions.length}>
+              <ChoiceOption
+                questionId={q1.id}
+                option={q1.options[0]}
+                checked={answers[q1.id] === q1.options[0].value}
+                onAnswer={handleAnswer}
+              />
+              <ChoiceOption
+                questionId={q1.id}
+                option={q1.options[1]}
+                checked={answers[q1.id] === q1.options[1].value}
+                onAnswer={handleAnswer}
+              />
+              <ChoiceOption
+                questionId={q1.id}
+                option={q1.options[2]}
+                checked={answers[q1.id] === q1.options[2].value}
+                onAnswer={handleAnswer}
+              />
             </QuestionCard>
 
-            <QuestionCard question={questions[1]} number={2} total={questions.length}>
-              <ChoiceOption questionId={questions[1].id} option={questions[1].options[0]} onAnswer={handleAnswer} />
-              <ChoiceOption questionId={questions[1].id} option={questions[1].options[1]} onAnswer={handleAnswer} />
-              <ChoiceOption questionId={questions[1].id} option={questions[1].options[2]} onAnswer={handleAnswer} />
+            <QuestionCard question={q2} number={2} total={questions.length}>
+              <ChoiceOption
+                questionId={q2.id}
+                option={q2.options[0]}
+                checked={answers[q2.id] === q2.options[0].value}
+                onAnswer={handleAnswer}
+              />
+              <ChoiceOption
+                questionId={q2.id}
+                option={q2.options[1]}
+                checked={answers[q2.id] === q2.options[1].value}
+                onAnswer={handleAnswer}
+              />
+              <ChoiceOption
+                questionId={q2.id}
+                option={q2.options[2]}
+                checked={answers[q2.id] === q2.options[2].value}
+                onAnswer={handleAnswer}
+              />
             </QuestionCard>
 
-            <QuestionCard question={questions[2]} number={3} total={questions.length}>
-              <TextAnswer questionId={questions[2].id} onAnswer={handleAnswer} />
+            <QuestionCard question={q3} number={3} total={questions.length}>
+              <TextAnswer questionId={q3.id} value={answers[q3.id] ?? ""} onAnswer={handleAnswer} />
             </QuestionCard>
 
             <div className={styles.actions}>

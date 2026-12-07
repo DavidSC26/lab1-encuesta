@@ -1,6 +1,7 @@
 import styles from "./TextAnswer.module.css";
 
-const TextAnswer = ({ questionId, onAnswer }) => {
+// Componente controlado: el texto que se ve es el value que llega de App
+const TextAnswer = ({ questionId, value, onAnswer }) => {
   // Se llama una vez por cada tecla y sube el texto completo del textarea
   const handleChange = (event) => {
     onAnswer(questionId, event.target.value);
@@ -13,6 +14,7 @@ const TextAnswer = ({ questionId, onAnswer }) => {
       rows={4}
       aria-labelledby={`question-${questionId}-title`}
       placeholder="Escribe tu respuesta"
+      value={value}
       onChange={handleChange}
       className={styles.textarea}
     />

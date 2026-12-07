@@ -1,6 +1,7 @@
 import styles from "./ChoiceOption.module.css";
 
-const ChoiceOption = ({ questionId, option, onAnswer }) => {
+// Componente controlado: no guarda nada, muestra lo que App le pasa en checked
+const ChoiceOption = ({ questionId, option, checked, onAnswer }) => {
   const inputId = `question-${questionId}-${option.value}`;
 
   // El evento sube al dueño del state: avisa qué pregunta y qué valor se eligió
@@ -15,6 +16,7 @@ const ChoiceOption = ({ questionId, option, onAnswer }) => {
         type="radio"
         name={`question-${questionId}`}
         value={option.value}
+        checked={checked}
         onChange={handleChange}
         className={styles.radio}
       />
