@@ -62,9 +62,4 @@ src/
 2. Selecciona `App`: en **hooks → State** se ve el objeto `answers` cambiando al responder.
 3. Selecciona una `ChoiceOption`: en **props** se ven `checked`, `onAnswer`, `option` y `questionId`; en **rendered by** se ve que la crea `App`, aunque esté dentro de `QuestionCard` (`QuestionCard` la *contiene* por `children`, pero quien la *crea* es `App`).
 
-## Uso de IA
 
-- **Herramienta:** Claude (Anthropic).
-- **Laboratorio 1:** pedí ayuda para leer el enunciado y la rúbrica, proponer el árbol de componentes, escribir una primera versión de los componentes y los CSS Modules, y preparar los comandos de Git.
-- **Laboratorio 2:** Claude implementó las secciones 03-08 a 03-11 sobre este repositorio (manejadores, `useState` en `App`, `checked`/`value`/`onAnswer`, `Panel` con `useId`) con un commit por sección, y redactó esta sección del README.
-- **Qué revisé o cambié:** comprobé que cada componente esté en su archivo con `export default` y que las rutas de `import` lleven `./` y las mismas mayúsculas; revisé en DevTools → Accessibility que cada campo y cada pregunta tenga su Name; verifiqué que la consola quede sin errores ni avisos y que `npm run lint` pase. <!-- Agrega aquí lo que tú revisaste o cambiaste en el Laboratorio 2. -->
